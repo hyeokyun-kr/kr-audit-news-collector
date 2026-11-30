@@ -1,0 +1,21 @@
+# 선택 기능: Google 시트에 기사·보도자료·회차를 덧붙이고, 회차 폴더를 Google Drive 에 올린다.
+# 쓰려면 이 파일을 작업 폴더에 google.yaml 로 복사하고 값을 채운다. 없으면 로컬 파일(SQLite·XLSX·CSV)만 쓴다.
+# 파일 경로는 작업 폴더 기준이다. 열쇠 파일은 저장소에 올리지 않는다(.gitignore 에 들어 있다).
+
+sheets:
+  # 서비스 계정 키(JSON). 시트를 그 계정 이메일에 '편집자'로 공유해야 한다
+  credentials_file: service_account.json
+  spreadsheets:
+    # 첫 시트가 기준이다: 여러 컴퓨터의 동시 실행 잠금('실행 상태' 탭)과 이어 받기('회차' 탭의 마지막 기간 끝)
+    - id: YOUR_SPREADSHEET_ID
+    # 같은 기사를 다른 시트에도 올릴 수 있다. since 를 주면 그 시각 뒤 기사·보도자료·회차만 올린다
+    # - id: ANOTHER_SPREADSHEET_ID
+    #   since: "2026-10-21 09:00"
+
+drive:
+  # OAuth 클라이언트(데스크톱 앱) JSON. 권한은 drive.file (이 앱이 만든 파일만 본다)
+  client_file: oauth_client.json
+  # 로그인 기록 (audit-monitor drive login 이 만든다. 컴퓨터마다 따로)
+  token_file: drive_token.json
+  # 내 드라이브에 만들 폴더 이름. 옮겨도 되지만 이름은 바꾸지 않는다(이름으로 찾는다)
+  folder: kr-audit-monitor

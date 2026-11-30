@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kr-audit-news-collector"
+version = "0.1.0"
+description = "Collect Korean news and press releases on competition-law issues during the National Assembly audit, deduplicated into a local database, with optional Google Sheets and Drive output"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["requests>=2.28", "PyYAML>=6", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+google = ["gspread>=6", "google-auth>=2", "google-auth-oauthlib>=1"]
+test = ["pytest>=7"]
+
+[project.scripts]
+audit-monitor = "audit_monitor.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/hyeokyun-kr/kr-audit-news-collector"
+
+[tool.setuptools]
+packages = ["audit_monitor"]
+
+[tool.setuptools.package-data]
+audit_monitor = ["defaults/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

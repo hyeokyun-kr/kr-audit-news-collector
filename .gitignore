@@ -1,0 +1,21 @@
+# 작업 폴더에 생기는 것 (기사·보도자료·회차 결과)
+data/
+out/
+*.sqlite
+*.sqlite-journal
+# 열쇠·로그인 기록·개인 설정
+.env
+google.yaml
+service_account*.json
+oauth_client*.json
+client_secret*.json
+drive_token*.json
+# 도구
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+.DS_Store

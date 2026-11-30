@@ -1,0 +1,10 @@
+# 기본: 네이버 뉴스·보도자료 수집, SQLite·XLSX·CSV
+requests>=2.28
+PyYAML>=6
+openpyxl>=3.1
+# 선택: Google 시트·Drive (pip install ".[google]")
+# gspread>=6
+# google-auth>=2
+# google-auth-oauthlib>=1
+# 시험
+pytest>=7
